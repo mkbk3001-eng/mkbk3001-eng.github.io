@@ -20,29 +20,29 @@
 <div class="wrap board">
 <div class="heading"><div><div class="micro">MKBK / PROJECT BOARD</div><h1>委托中心</h1></div><div class="count">02<span> 件委托</span></div></div>
 <div class="cards">
-<section><div class="banner"><b>NO. 01　/　知识库问答 · V3</b><h2>MindBase</h2></div>
+<section><div class="banner"><b>NO. 01　/　知识库问答 · V4</b><h2>MindBase</h2></div>
 <div class="details"><h3>在文档里，找到答案的出处。</h3><p>上传 PDF、Word 或表格，连续追问。打开调试面板，查看哪个段落被模型调到了第一位。</p>
-<button class="shot" data-img="mind-v3.png" aria-label="放大 MindBase 截图"><img src="mind-v3.png" alt="MindBase 检索 Python 官方文档的实测界面"><span>⤢ 放大</span></button>
-<div class="stack"><span>FastAPI</span><span>Docker</span><span>Python</span><span>BGE</span><span>sqlite-vec</span><span>BM25</span><span>BGE-Reranker</span></div>
-<div class="dossier"><div><b>15/16</b>首条命中</div><div><b>638 ms</b>耗时中位数</div><div><b>810 ms</b>耗时 P95</div></div>
-<p class="scope31">Python 3.12 官方文档 178 段，16 道题。模型重排多命中 3 题，耗时中位数从 BM25 的 14 ms 增至 638 ms。 <a href="MindBase.json" download>原始数据 ↓</a></p>
-<details><summary>▶　操作实录 · 检索、追问与评测 · 33 秒</summary><video controls playsinline preload="none" aria-label="MindBase 操作实录" poster="MindBase-live.jpg" src="MindBase-live.mp4"></video></details>
-<details><summary>技术架构与流程图</summary><button class="shot" data-img="MindBase.svg" aria-label="放大流程图"><img src="MindBase.svg" alt="MindBase 系统流程图"><span>⤢ 放大</span></button><ol><li><b>文档入库</b>　按文档结构与相邻句语义切分文本，SQLite 按内容摘要缓存向量。</li><li><b>双路检索</b>　BM25 匹配关键词，BGE 编码后用 sqlite-vec 比较余弦相似度。</li><li><b>合并重排</b>　RRF 融合两路候选，再用 BGE-Reranker 对前 8 段逐对打分，取前 3 段。</li><li><b>检索评测</b>　Python 文档 16 道单目标题，模型重排首条命中 15 道，MRR@3 为 0.9375。小规模评测只反映这组样例。</li><li><b>溯源</b>　SSE 先返回原文位置，再返回摘录或可选的模型回答。</li></ol></details>
-<div class="controls"><button class="demo" data-id="0">检索回放 ↗</button><a href="https://github.com/mkbk3001-eng/MindBase/archive/refs/heads/main.zip">下载源码 3.1 ↓</a></div>
-<a class="local" href="https://github.com/mkbk3001-eng/MindBase" target="_blank" rel="noopener">GitHub 仓库 ↗</a>　<a class="local" href="https://github.com/mkbk3001-eng/MindBase/blob/main/API.md" target="_blank" rel="noopener">接口文档 ↗</a>
+<button class="shot" data-img="MindBase-v4.jpg" aria-label="放大 MindBase 截图"><img src="MindBase-v4.jpg" alt="MindBase 检索 Python 官方文档的实测界面"><span>⤢ 放大</span></button>
+<div class="stack"><span>Vue 3</span><span>TypeScript</span><span>FastAPI</span><span>Docker</span><span>Python</span><span>BGE</span><span>sqlite-vec</span><span>BM25</span><span>BGE-Reranker</span></div>
+<div class="dossier"><div><b>15/16</b>首条命中</div><div><b>470 ms</b>耗时中位数</div><div><b>677 ms</b>耗时 P95</div></div>
+<p class="scope31">Python 3.12 官方文档 178 段，16 道题。模型重排多命中 3 题，耗时中位数从 BM25 的 7 ms 增至 470 ms。 <a href="MindBase-v4.json" download>原始数据 ↓</a></p>
+<details><summary>▶　操作实录 · 检索、追问与评测 · 27 秒</summary><video controls playsinline preload="none" aria-label="MindBase 操作实录" poster="MindBase-v4.jpg" src="MindBase-v4.mp4"></video></details>
+<details><summary>技术架构与流程图</summary><button class="shot" data-img="MindBase-v4.svg" aria-label="放大流程图"><img src="MindBase-v4.svg" alt="MindBase 系统流程图"><span>⤢ 放大</span></button><ol><li><b>文档入库</b>　按文档结构与相邻句语义切分文本，SQLite 按内容摘要缓存向量。</li><li><b>双路检索</b>　BM25 匹配关键词，BGE 编码后用 sqlite-vec 比较余弦相似度。</li><li><b>合并重排</b>　RRF 融合两路候选，再用 BGE-Reranker 对前 8 段逐对打分，取前 3 段。</li><li><b>检索评测</b>　Python 文档 16 道单目标题，模型重排首条命中 15 道，MRR@3 为 0.9375。小规模评测只反映这组样例。</li><li><b>溯源</b>　SSE 先返回原文位置，再返回摘录或可选的模型回答。</li></ol></details>
+<div class="controls"><button class="demo" data-id="0">检索回放 ↗</button><a href="https://github.com/mkbk3001-eng/MindBase/archive/refs/heads/main.zip">下载源码 4.0 ↓</a></div>
+<a class="local" href="https://github.com/mkbk3001-eng/MindBase" target="_blank" rel="noopener">GitHub 仓库 ↗</a>　<a class="local" href="https://github.com/mkbk3001-eng/MindBase/blob/main/docs/API.md" target="_blank" rel="noopener">接口文档 ↗</a>
 </div></section>
-<section><div class="banner"><b>NO. 02　/　智能体调研 · V3</b><h2>DeepScout</h2></div>
+<section><div class="banner"><b>NO. 02　/　智能体调研 · V4</b><h2>DeepScout</h2></div>
 <div class="details"><h3>资料不够，下一轮该查什么？</h3><p>同时查询网页和论文。按方向检查证据，资料不足时改写关键词再查一轮。任务可暂停并恢复。</p>
-<button class="shot" data-img="scout-v3.png" aria-label="放大 DeepScout 截图"><img src="scout-v3.png" alt="DeepScout 离线调研示例和执行记录"><span>⤢ 放大</span></button>
-<div class="stack"><span>FastAPI</span><span>Docker</span><span>LangGraph</span><span>MCP</span><span>SQLite</span><span>Crossref</span><span>SSE</span><span>DeepSeek</span></div>
-<div class="dossier"><div><b>10/10</b>恢复校验</div><div><b>1.69 s</b>全程中位数</div><div><b>1.59 s</b>采集中位数</div></div>
-<p class="scope31">10 轮离线任务，每轮核验 3 条来源和检查点版本。耗时包含 MCP 启动，不含联网搜索与模型生成。 <a href="DeepScout.json" download>原始数据 ↓</a></p>
-<details><summary>▶　操作实录 · 暂停、恢复与溯源 · 25 秒</summary><video controls playsinline preload="none" aria-label="DeepScout 操作实录" poster="DeepScout-live.jpg" src="DeepScout-live.mp4"></video></details>
-<details><summary>技术架构与流程图</summary><button class="shot" data-img="DeepScout.svg" aria-label="放大流程图"><img src="DeepScout.svg" alt="DeepScout 系统流程图"><span>⤢ 放大</span></button><ol><li><b>规划</b>　LangGraph 串联各阶段，允许手动修改检索词。</li><li><b>并发检索</b>　通过本地 MCP 工具并行查询网页摘要和 Crossref 论文。</li><li><b>审核</b>　按网址与 DOI 去重。每个方向少于两条可用证据时补搜一轮。</li><li><b>恢复</b>　每阶段通过 LangGraph 将检查点写入 SQLite，刷新后可以手动继续。</li><li><b>写作</b>　整理摘要或调用模型写作，检查引用编号，导出 Markdown。</li></ol></details>
-<div class="controls"><button class="demo" data-id="1">调研回放 ↗</button><a href="https://github.com/mkbk3001-eng/DeepScout/archive/refs/heads/main.zip">下载源码 3.1 ↓</a></div>
-<a class="local" href="https://github.com/mkbk3001-eng/DeepScout" target="_blank" rel="noopener">GitHub 仓库 ↗</a>　<a class="local" href="https://github.com/mkbk3001-eng/DeepScout/blob/main/API.md" target="_blank" rel="noopener">接口文档 ↗</a>
+<button class="shot" data-img="DeepScout-v4.jpg" aria-label="放大 DeepScout 截图"><img src="DeepScout-v4.jpg" alt="DeepScout 离线调研示例和执行记录"><span>⤢ 放大</span></button>
+<div class="stack"><span>Vue 3</span><span>TypeScript</span><span>FastAPI</span><span>Docker</span><span>LangGraph</span><span>MCP</span><span>SQLite</span><span>Crossref</span><span>SSE</span><span>DeepSeek</span></div>
+<div class="dossier"><div><b>10/10</b>恢复校验</div><div><b>2.34 s</b>全程中位数</div><div><b>2.25 s</b>采集中位数</div></div>
+<p class="scope31">10 轮离线任务，每轮核验 3 条来源和检查点版本。耗时包含 MCP 启动，不含联网搜索与模型生成。 <a href="DeepScout-v4.json" download>原始数据 ↓</a></p>
+<details><summary>▶　操作实录 · 暂停、恢复与溯源 · 27 秒</summary><video controls playsinline preload="none" aria-label="DeepScout 操作实录" poster="DeepScout-v4.jpg" src="DeepScout-v4.mp4"></video></details>
+<details><summary>技术架构与流程图</summary><button class="shot" data-img="DeepScout-v4.svg" aria-label="放大流程图"><img src="DeepScout-v4.svg" alt="DeepScout 系统流程图"><span>⤢ 放大</span></button><ol><li><b>规划</b>　LangGraph 串联各阶段，允许手动修改检索词。</li><li><b>并发检索</b>　通过本地 MCP 工具并行查询网页摘要和 Crossref 论文。</li><li><b>审核</b>　按网址与 DOI 去重。每个方向少于两条可用证据时补搜一轮。</li><li><b>恢复</b>　每阶段通过 LangGraph 将检查点写入 SQLite，刷新后可以手动继续。</li><li><b>写作</b>　整理摘要或调用模型写作，检查引用编号，导出 Markdown。</li></ol></details>
+<div class="controls"><button class="demo" data-id="1">调研回放 ↗</button><a href="https://github.com/mkbk3001-eng/DeepScout/archive/refs/heads/main.zip">下载源码 4.0 ↓</a></div>
+<a class="local" href="https://github.com/mkbk3001-eng/DeepScout" target="_blank" rel="noopener">GitHub 仓库 ↗</a>　<a class="local" href="https://github.com/mkbk3001-eng/DeepScout/blob/main/docs/API.md" target="_blank" rel="noopener">接口文档 ↗</a>
 </div></section></div>
-<p class="note">回放来自已完成的测试，不会调用模型。运行完整应用请下载源码，按 README 安装依赖并启动 Python 服务。</p>
+<p class="note">回放来自已完成的测试，不会调用模型。运行完整应用请下载源码，按 README 使用 Docker 或 uv 启动服务。</p>
 </div>
 <footer class="wrap row"><a href="index.html">← 返回 3001 号电台</a><a href="#top">回到顶部 ↑</a></footer>
 <dialog aria-labelledby="heading"><div class="row dialogbar"><strong id="heading"></strong><button id="close" aria-label="关闭">×</button></div><div id="inside"></div></dialog>
