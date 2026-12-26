@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3001 号电台 · mkbk3001 的个人站</title><meta name="theme-color" content="#101012"><link rel="stylesheet" href="radio.css"><style>@media(max-width:520px){.tabs{gap:1px}.tabs>*{padding:5px 5px}.brand svg{display:none}.brand{font-size:18px}.buttons{gap:3px}nav .row{gap:4px}}@media(max-width:355px){.tabs [data-panel=archive]{display:none}}</style></head><body id="top">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="bot" viewBox="0 0 54 46"><path d="M31 12 41 2" stroke="currentColor" stroke-width="4"/><circle cx="42" cy="3" r="3" fill="currentColor"/><rect x="1" y="9" width="52" height="35" rx="12" fill="currentColor"/><rect x="7" y="15" width="40" height="22" rx="8" fill="#101012"/><path d="M14 29l5-6 5 6m6 0 5-6 5 6" fill="none" stroke="currentColor" stroke-width="3.4"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></symbol>
+<symbol id="options" viewBox="0 0 24 24"><path d="M2 6h20M2 18h20"/><circle cx="8" cy="6" r="3" fill="black"/><circle cx="16" cy="18" r="3" fill="black"/></symbol>
+</defs></svg>
+<nav><div class="wrap row"><a href="#top" class="brand"><svg><use href="#bot"/></svg>MKBK<span>!</span></a>
+<div class="tabs"><a href="#top" class="on">首页</a><a href="#feed">文章</a><a href="missions.html">委托中心</a><button data-panel="archive">归档</button><button data-panel="about">关于</button></div>
+<div class="buttons"><button title="搜索文章 /" data-panel="find" aria-label="搜索文章"><svg><use href="#search"/></svg></button><button title="外观设置" data-panel="settings" aria-label="外观设置"><svg><use href="#options"/></svg></button></div></div></nav>
+<header><div class="wrap stage"><div class="headline"><b class="live"><i></i> ON AIR　/　MKBK3001</b>
+<h1>3001<span>号电台</span></h1>
+<p>嗨，我是 mkbk3001。<br>这里收录代码、脑洞，和一些没按计划发生的事。</p>
+<a class="read" href="#feed">开始阅读 <strong>↘</strong></a></div>
+<div class="tuner"><button id="wall" title="切换昼夜壁纸"><span id="scene">01　唱片街</span> <b>⇄</b></button></div></div></header>
+<div class="stripe"></div>
+<main class="wrap"><aside>
+<section class="profile"><div class="row"><button class="face" id="face" aria-label="电台机器人"><svg><use href="#bot"/></svg></button><div><h2>mkbk3001</h2><small>个人频道 · 站长</small></div><a class="out" href="https://github.com/mkbk3001-eng" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">↗</a></div>
+<p>写 Python，折腾 AI 应用。喜欢把一个「要不试试？」做成可以点开的东西。</p>
+<div class="counts"><button data-panel="archive"><b id="total"></b>文章</button><button data-panel="categories"><b id="numCats"></b>分类</button><button data-panel="tags"><b id="numTags"></b>标签</button></div></section>
+<section class="memo"><div class="row"><b>频道便签</b><small>MEMO / 03</small></div><button id="memo">今天的隐藏频道，和一只猫有关。<br>查看线索　→</button></section>
+<section class="quote"><div class="row"><strong>今日一言</strong><button id="refresh" aria-label="换一句">⟳</button></div><p id="line"></p></section>
+</aside>
+<div id="feed"><div class="row feedtop"><h2>最新文章 <span>POSTS</span></h2><button id="view" aria-label="切换列表或网格" title="切换布局">▦</button></div>
+<div class="chips" id="chips"></div><div id="posts"></div></div></main>
+<footer class="wrap row"><b>3001 FM　 /　mkbk3001</b><a href="#top">回到顶部 ↑</a></footer>
+<dialog aria-labelledby="heading"><div class="row dialogbar"><strong id="heading"></strong><button id="close" aria-label="关闭">×</button></div><div id="inside"></div></dialog>
+<output hidden></output><script src="radio.js"></script></body></html>
