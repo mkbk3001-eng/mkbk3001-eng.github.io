@@ -37,6 +37,7 @@
 <div class="stack"><span>Vue 3</span><span>TypeScript</span><span>FastAPI</span><span>Docker</span><span>LangGraph</span><span>MCP</span><span>SQLite</span><span>Crossref</span><span>SSE</span><span>DeepSeek</span></div>
 <div class="dossier"><div><b>10/10</b>恢复校验</div><div><b>2.34 s</b>全程中位数</div><div><b>2.25 s</b>采集中位数</div></div>
 <p class="scope31">10 轮离线任务，每轮核验 3 条来源和检查点版本。耗时包含 MCP 启动，不含联网搜索与模型生成。 <a href="DeepScout-v4.json" download>原始数据 ↓</a></p>
+<p class="scope31"><time datetime="2026-12-28">2026.12.28</time>　补充重复提交测试和断线恢复说明，27 项测试通过。 <a href="https://github.com/mkbk3001-eng/DeepScout/commit/7196a2f" target="_blank" rel="noopener">查看提交 ↗</a></p>
 <details><summary>▶　操作实录 · 暂停、恢复与溯源 · 27 秒</summary><video controls playsinline preload="none" aria-label="DeepScout 操作实录" poster="DeepScout-v4.jpg" src="DeepScout-v4.mp4"></video></details>
 <details><summary>技术架构与流程图</summary><button class="shot" data-img="DeepScout-v4.svg" aria-label="放大流程图"><img src="DeepScout-v4.svg" alt="DeepScout 系统流程图"><span>⤢ 放大</span></button><ol><li><b>规划</b>　LangGraph 串联各阶段，允许手动修改检索词。</li><li><b>并发检索</b>　通过本地 MCP 工具并行查询网页摘要和 Crossref 论文。</li><li><b>审核</b>　按网址与 DOI 去重。每个方向少于两条可用证据时补搜一轮。</li><li><b>恢复</b>　每阶段通过 LangGraph 将检查点写入 SQLite，刷新后可以手动继续。</li><li><b>写作</b>　整理摘要或调用模型写作，检查引用编号，导出 Markdown。</li></ol></details>
 <div class="controls"><button class="demo" data-id="1">调研回放 ↗</button><a href="https://github.com/mkbk3001-eng/DeepScout/archive/refs/heads/main.zip">下载源码 4.0 ↓</a></div>
